@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميكانيكا الموائع - دليل شامل للمسائل والأسئلة</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- خلفية الجسيمات المتحركة -->
+    <div class="fluid-background" id="fluidCanvas"></div>
+    
+    <!-- الهيدر -->
+    <header class="fluid-header">
+        <div class="wave-container">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+        </div>
+        <div class="container header-content">
+            <div class="logo animate__animated animate__fadeInDown">
+                <i class="fas fa-water"></i>
+                <h1>ميكانيكا الموائع</h1>
+            </div>
+            <p class="subtitle">دليل شامل للمسائل العملية والأسئلة النظرية</p>
+            <p class="author">إعداد: Ismail Elhamaki</p>
+            
+            <!-- مؤشر التحميل المتحرك -->
+            <div class="loading-indicator">
+                <div class="fluid-drop"></div>
+                <div class="fluid-drop"></div>
+                <div class="fluid-drop"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل -->
+    <nav class="fluid-nav">
+        <div class="container nav-container">
+            <button class="nav-btn active" data-target="problems-section">
+                <i class="fas fa-calculator"></i>
+                <span>المسائل العملية</span>
+            </button>
+            <button class="nav-btn" data-target="theory-section">
+                <i class="fas fa-book-open"></i>
+                <span>الأسئلة النظرية</span>
+            </button>
+            <button class="nav-btn" data-target="laws-section">
+                <i class="fas fa-gavel"></i>
+                <span>القوانين والصيغ</span>
+            </button>
+            <button class="nav-btn" id="print-all">
+                <i class="fas fa-print"></i>
+                <span>طباعة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- قسم المسائل العملية -->
+        <section id="problems-section" class="section active">
+            <div class="section-title">
+                <div class="title-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h2>المسائل العملية</h2>
+                <p class="section-subtitle">49 مسألة محلولة خطوة بخطوة</p>
+            </div>
+            
+            <!-- تصفية المسائل -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-sheet="all">الكل</button>
+                <button class="filter-btn" data-sheet="1">شيت 1</button>
+                <button class="filter-btn" data-sheet="2">شيت 2</button>
+                <button class="filter-btn" data-sheet="3">شيت 3</button>
+                <button class="filter-btn" data-sheet="4">شيت 4</button>
+            </div>
+            
+            <!-- حاوية المسائل -->
+            <div id="problems-container" class="problems-container"></div>
+        </section>
+
+        <!-- قسم الأسئلة النظرية -->
+        <section id="theory-section" class="section">
+            <div class="section-title">
+                <div class="title-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h2>الأسئلة النظرية</h2>
+                <p class="section-subtitle">33 سؤال مع إجابات مفصلة</p>
+            </div>
+            
+            <div id="theory-container" class="theory-container"></div>
+        </section>
+
+        <!-- قسم القوانين -->
+        <section id="laws-section" class="section">
+            <div class="section-title">
+                <div class="title-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h2>القوانين والصيغ</h2>
+                <p class="section-subtitle">جميع القوانين الأساسية في ميكانيكا الموائع</p>
+            </div>
+            
+            <div class="laws-filter">
+                <button class="law-category active" data-category="all">الكل</button>
+                <button class="law-category" data-category="pressure">الضغط</button>
+                <button class="law-category" data-category="flow">التدفق</button>
+                <button class="law-category" data-category="energy">الطاقة</button>
+            </div>
+            
+            <div id="laws-container" class="laws-container"></div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="fluid-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-water"></i> ميكانيكا الموائع</h3>
+                    <p>دليل شامل للمسائل والأسئلة النظرية</p>
+                    <p class="copyright">جميع الحقوق محفوظة © 2024 - إعداد Ismail Elhamaki</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#problems-section">المسائل العملية</a></li>
+                        <li><a href="#theory-section">الأسئلة النظرية</a></li>
+                        <li><a href="#laws-section">القوانين</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات</h4>
+                    <p>49 مسألة عملية</p>
+                    <p>33 سؤال نظري</p>
+                    <p>20+ قانون وصيغة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- تحميل البيانات -->
+    <script src="problems-data.js"></script>
+    <script src="theory-data.js"></script>
+    <script src="laws-data.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>

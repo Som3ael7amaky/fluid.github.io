@@ -1,0 +1,309 @@
+/* الحركات الأساسية */
+@keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-25%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes drop {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(15px);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0.5;
+    }
+    100% {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* تأثيرات العناصر */
+.problem-card {
+    animation: fadeIn 0.6s ease backwards;
+}
+
+.problem-card:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.problem-card:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+.title-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+.law-card:hover .law-icon {
+    animation: float 0.5s ease;
+}
+
+.problem-number {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* تأثير الهايلايتر المتحرك */
+.highlight-animation {
+    position: absolute;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 235, 59, 0.4) 50%, 
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* تأثيرات التمرير */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* تأثيرات السوائل */
+.water-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.water-ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    animation: waterRipple 1.5s ease-out;
+}
+
+@keyframes waterRipple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+    }
+}
+
+/* تأثيرات البطاقات عند الظهور */
+.card-appear {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* تأثيرات البحث */
+.search-highlight {
+    background-color: rgba(255, 235, 59, 0.5);
+    border-radius: 2px;
+    padding: 0 2px;
+    animation: highlightPulse 1.5s infinite;
+}
+
+@keyframes highlightPulse {
+    0%, 100% {
+        background-color: rgba(255, 235, 59, 0.5);
+    }
+    50% {
+        background-color: rgba(255, 235, 59, 0.8);
+    }
+}
+
+/* تأثيرات الانتقال */
+.page-transition {
+    animation: fadeIn 0.3s ease;
+}
+
+/* تأثيرات التحريك */
+@keyframes moveLeft {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes moveRight {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.move-left {
+    animation: moveLeft 0.5s ease;
+}
+
+.move-right {
+    animation: moveRight 0.5s ease;
+}
+
+/* تأثيرات الظهور التدريجي */
+.stagger-fade-in > * {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.stagger-fade-in > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-fade-in > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-fade-in > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-fade-in > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-fade-in > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* تأثيرات السوائل المتحركة */
+@keyframes flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.flow-bg {
+    background: linear-gradient(-45deg, #1a237e, #00bcd4, #ff4081, #1a237e);
+    background-size: 400% 400%;
+    animation: flow 15s ease infinite;
+}
+
+/* تأثيرات الاهتزاز */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* تأثيرات التمدد */
+@keyframes expand {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.expand {
+    animation: expand 0.5s ease-out;
+}
+
+/* تأثيرات الضغط */
+@keyframes press {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.press {
+    animation: press 0.2s ease;
+}
